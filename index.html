@@ -17,12 +17,13 @@
     --ink: #18181B;
     --ink-2: #44403C;
     --muted: #78716C;
-    --navy: #12365C;
-    --navy-h: #1B4B7E;
+    --navy: #EA580C;
+    --navy-h: #C2410C;
+    --accent-soft: #FFF7ED;
     --excel: #1D6F42;
     --excel-soft: #DCFCE7;
-    --sb-head: #334155;
-    --sb-accent: #E11D48;
+    --sb-head: #1E293B;
+    --sb-accent: #EA580C;
     --warn-bg: #FEF3C7;
     --warn-ink: #92400E;
     --radius: 14px;
@@ -126,7 +127,7 @@
     transition: background-color .18s, color .18s;
   }
   .deck-dot:hover { color: var(--ink); }
-  .deck-dot.active { background: var(--navy); color: #fff; box-shadow: 0 2px 6px rgba(18,54,92,.24); }
+  .deck-dot.active { background: var(--navy); color: #fff; box-shadow: 0 2px 6px rgba(234,88,12,.26); }
 
   /* Full-screen landing bands */
   .band { width: 100%; padding: 64px 0; }
@@ -301,7 +302,7 @@
   }
   .sb-pill.focus {
     border-color: var(--sb-accent);
-    box-shadow: 0 0 0 3px rgba(225,29,72,.16);
+    box-shadow: 0 0 0 3px rgba(234,88,12,.18);
   }
   .sb-pill.filled {
     background: #DCFCE7; border-color: #16A34A; color: #14532D;
@@ -420,7 +421,7 @@
   }
   .bm-slot.target {
     position: relative; min-width: 128px; text-align: center;
-    border: 1.5px dashed var(--navy); background: #EFF6FF; color: var(--navy); font-weight: 600;
+    border: 1.5px dashed var(--navy); background: var(--accent-soft); color: var(--navy); font-weight: 600;
   }
   .bm-slot-landed {
     position: absolute; inset: -1.5px; border-radius: 6px;
@@ -439,7 +440,7 @@
     display: inline-flex; align-items: center; gap: 6px;
     background: var(--navy); color: #fff; font-size: .75rem; font-weight: 600;
     padding: 6px 11px; border-radius: 7px;
-    box-shadow: 0 6px 16px rgba(18,54,92,.28);
+    box-shadow: 0 6px 16px rgba(234,88,12,.28);
     pointer-events: none; will-change: transform, opacity;
   }
   .saf-cursor {
@@ -477,7 +478,7 @@
   .btn-drag {
     background: var(--navy); border-color: var(--navy); color: #fff;
     cursor: grab; padding: 11px 20px;
-    box-shadow: 0 4px 12px rgba(18,54,92,.22);
+    box-shadow: 0 4px 12px rgba(234,88,12,.26);
   }
   .btn-drag:hover { background: var(--navy-h); border-color: var(--navy-h); color: #fff; transform: translateY(-1px); }
   .btn-drag:active { cursor: grabbing; transform: translateY(0); }
@@ -596,7 +597,7 @@
     text-align: center; font: inherit; font-weight: 600; color: var(--ink);
     outline: none; transition: border-color .15s, box-shadow .15s;
   }
-  .sb-inp:focus { border-color: var(--sb-accent); box-shadow: 0 0 0 3px rgba(225,29,72,.14); }
+  .sb-inp:focus { border-color: var(--sb-accent); box-shadow: 0 0 0 3px rgba(234,88,12,.16); }
 
   /* Features compact strip */
   .feat-grid {
@@ -611,7 +612,7 @@
   }
   .feat-ic {
     width: 34px; height: 34px; border-radius: 9px;
-    background: #F1F5F9; color: var(--navy);
+    background: var(--accent-soft); color: var(--navy);
     display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;
   }
   .feat h3 { margin: 0 0 3px; font-size: .93rem; font-weight: 700; color: var(--ink); }
@@ -858,7 +859,7 @@
                 </span>
               </div>
               <div class="saf-canvas">
-                <span class="saf-hint">ลากปุ่มสีน้ำเงินด้านล่างขึ้นไปวางบนแถบบุ๊กมาร์กของ Safari</span>
+                <span class="saf-hint">ลากปุ่มสีส้มด้านล่างขึ้นไปวางบนแถบบุ๊กมาร์กของ Safari</span>
                 <span class="saf-ghost">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
                   วางคะแนน Excel
@@ -877,7 +878,7 @@
 
           <ol class="ol-clean">
             <li><span class="num">1</span><span>เปิดแถบบุ๊กมาร์กใน Safari ด้วยปุ่ม <kbd>Shift+⌘+B</kbd></span></li>
-            <li><span class="num">2</span><span>ลากปุ่มสีน้ำเงิน <b>วางคะแนน Excel</b> ไปวางไว้บนแถบบุ๊กมาร์กด้านบน (ทำครั้งเดียว)</span></li>
+            <li><span class="num">2</span><span>ลากปุ่มสีส้ม <b>วางคะแนน Excel</b> ไปวางไว้บนแถบบุ๊กมาร์กด้านบน (ทำครั้งเดียว)</span></li>
             <li><span class="num">3</span><span>เวลาอยู่หน้ากรอกคะแนน School Bright คลิกบุ๊กมาร์กนี้ 1 ที แล้วกด <kbd>⌘V</kbd> วางคะแนนได้เลย</span></li>
           </ol>
         </div>
@@ -889,7 +890,7 @@
           <ol class="ol-clean">
             <li><span class="num">1</span><span>เปิด Google Chrome แล้วพิมพ์ <code>chrome://extensions</code> ในช่องที่อยู่</span></li>
             <li><span class="num">2</span><span>เปิดสวิตช์ <b>Developer mode</b> ที่มุมขวาบน</span></li>
-            <li><span class="num">3</span><span>กด <b>Load unpacked</b> แล้วเลือกโฟลเดอร์ <code>sb-excel-paste-ext</code> (หรือกด <b>Add to Chrome</b> จาก Chrome Web Store)</span></li>
+            <li><span class="num">3</span><span>กด <b>Load unpacked</b> แล้วเลือกโฟลเดอร์ <code>schoolbright-excel-paste-ext</code> (หรือกด <b>Add to Chrome</b> จาก Chrome Web Store)</span></li>
             <li><span class="num">4</span><span>เสร็จแล้ว! ทุกครั้งที่เข้าเว็บ School Bright สามารถกด <b>Ctrl+V / ⌘V</b> วางคะแนนได้ทันที พร้อมปุ่มเปิด/ปิดและปรับความเร็วที่ไอคอนมุมขวาบน</span></li>
           </ol>
 
@@ -1160,7 +1161,7 @@
       if (stopFlag) break;
       plan[i].el.scrollIntoView({ block: 'nearest' }); setVal(plan[i].el, plan[i].val);
       done++;
-      toast('กำลังวางคะแนน ' + done + ' / ' + plan.length + ' ช่อง…', '#12365C', true);
+      toast('กำลังวางคะแนน ' + done + ' / ' + plan.length + ' ช่อง…', '#EA580C', true);
       if (i < plan.length - 1) await new Promise(r => setTimeout(r, 150));
     }
     running = false;
