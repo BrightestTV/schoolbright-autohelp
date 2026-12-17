@@ -1,0 +1,53 @@
+(() => {
+  const dot = document.getElementById('statusDot');
+  const txt = document.getElementById('statusText');
+  const toggle = document.getElementById('toggleEnabled');
+  const spdBtns = [...document.querySelectorAll('.spd-btn')];
+
+  let onSchoolBright = false;
+  let enabled = true;
+
+  function renderStatus() {
+    dot.className = 'dot';
+    if (!enabled) {
+      dot.classList.add('paused');
+      txt.textContent = 'หยุดทำงานชั่วคราว';
+    } else if (onSchoolBright) {
+      dot.classList.add('on');
+      txt.textContent = 'พร้อมใช้งานบนหน้านี้';
+    } else {
+      txt.textContent = 'เปิดหน้า School Bright เพื่อใช้งาน';
+    }
+  }
+
+  function renderSpeed(ms) {
+    spdBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.ms) === ms));
+  }
+
+  chrome.storage.local.get({ enabled: true, delayMs: 150 }, res => {
+    enabled = res.enabled !== false;
+    toggle.checked = enabled;
+    renderSpeed(Number(res.delayMs) || 150);
+    renderStatus();
+  });
+
+  chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
+    const url = (tabs && tabs[0] && tabs[0].url) || '';
+    onSchoolBright = /^https?:\/\/[^/]*schoolbright\.co(\/|$)/i.test(url);
+    renderStatus();
+  });
+
+  toggle.addEventListener('change', () => {
+    enabled = toggle.checked;
+    chrome.storage.local.set({ enabled });
+    renderStatus();
+  });
+
+  spdBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ms = Number(btn.dataset.ms) || 150;
+      chrome.storage.local.set({ delayMs: ms });
+      renderSpeed(ms);
+    });
+  });
+})();

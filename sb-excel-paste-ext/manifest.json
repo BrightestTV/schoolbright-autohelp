@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "School Bright Excel Paste — วางคะแนนจาก Excel",
+  "version": "1.0.0",
+  "description": "คัดลอกคะแนนจาก Excel แล้วกด Ctrl+V / Cmd+V วางลง School Bright ได้ทันที ข้ามเด็กที่ลาออกอัตโนมัติ มีปุ่มหยุด (Esc)",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "School Bright Excel Paste",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.schoolbright.co/*",
+        "http://*.schoolbright.co/*"
+      ],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

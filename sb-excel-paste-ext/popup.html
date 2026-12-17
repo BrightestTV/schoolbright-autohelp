@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>School Bright Excel Paste</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 320px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Sarabun", "Noto Sans Thai", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #0F172A;
+    background: #FFFFFF;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .head img {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .head-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #12365C;
+    line-height: 1.25;
+  }
+  .head-sub {
+    font-size: 11px;
+    color: #64748B;
+  }
+  .ver {
+    margin-left: auto;
+    font-size: 11px;
+    color: #64748B;
+    background: #F1F5F9;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .status-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #94A3B8;
+  }
+  .dot.on { background: #16A34A; box-shadow: 0 0 0 3px rgba(22,163,74,.18); }
+  .dot.paused { background: #D97706; }
+  .status-text {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1E293B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Toggle switch */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: #CBD5E1;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0,0,0,.2);
+    transition: transform .2s;
+  }
+  .switch input:checked + .slider { background: #16A34A; }
+  .switch input:checked + .slider::before { transform: translateX(16px); }
+
+  .sec {
+    padding: 12px 16px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .sec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 8px;
+  }
+
+  .steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #334155;
+  }
+  .num {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #EFF6FF;
+    color: #12365C;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  kbd {
+    display: inline-block;
+    padding: 0 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #0F172A;
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    line-height: 1.5;
+  }
+
+  .speed-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .spd-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    border-radius: 7px;
+    padding: 6px 4px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all .15s;
+  }
+  .spd-btn small {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 400;
+    color: #64748B;
+  }
+  .spd-btn:hover { border-color: #94A3B8; background: #F8FAFC; }
+  .spd-btn.active {
+    border-color: #12365C;
+    background: #EFF6FF;
+    color: #12365C;
+  }
+  .spd-btn.active small { color: #1E40AF; }
+
+  .foot {
+    padding: 9px 16px;
+    font-size: 11px;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+  }
+  .open-link {
+    color: #12365C;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .open-link:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <img src="icon48.png" alt="">
+    <div>
+      <div class="head-title">วางคะแนนจาก Excel</div>
+      <div class="head-sub">สำหรับ School Bright</div>
+    </div>
+    <span class="ver">v1.0</span>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-info">
+      <span class="dot" id="statusDot"></span>
+      <span class="status-text" id="statusText">กำลังตรวจสอบหน้าเว็บ…</span>
+    </div>
+    <label class="switch" title="เปิด/ปิดการทำงานชั่วคราว">
+      <input type="checkbox" id="toggleEnabled" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">วิธีใช้งาน</div>
+    <ol class="steps">
+      <li><span class="num">1</span><span>ลากคลุมคะแนนใน <b>Excel</b> แล้วกด <kbd>Ctrl+C</kbd> / <kbd>⌘C</kbd></span></li>
+      <li><span class="num">2</span><span>คลิกช่องคะแนนแรกใน <b>School Bright</b></span></li>
+      <li><span class="num">3</span><span>กด <kbd>Ctrl+V</kbd> / <kbd>⌘V</kbd> — กด <kbd>Esc</kbd> เพื่อหยุดได้ทันที</span></li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">ความเร็วการกรอก (ปรับช้าลงหากเว็บเซฟไม่ทัน)</div>
+    <div class="speed-row" id="speedRow">
+      <button type="button" class="spd-btn" data-ms="80">เร็ว<small>80 ms</small></button>
+      <button type="button" class="spd-btn active" data-ms="150">ปกติ<small>150 ms</small></button>
+      <button type="button" class="spd-btn" data-ms="260">ช้า<small>260 ms</small></button>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>ข้ามนักเรียนลาออกอัตโนมัติ</span>
+    <a class="open-link" href="https://prod-system.schoolbright.co" target="_blank" rel="noopener">เปิด School Bright ↗</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
