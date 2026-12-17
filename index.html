@@ -618,44 +618,57 @@
   .feat h3 { margin: 0 0 3px; font-size: .93rem; font-weight: 700; color: var(--ink); }
   .feat p { margin: 0; font-size: .84rem; color: var(--muted); line-height: 1.5; }
 
-  /* Privacy & Support band */
-  .info-band {
+  /* Privacy & Support modal dialogs */
+  dialog.info-modal {
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 0;
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
     background: var(--surface);
-    border-top: 1px solid var(--border);
-    padding: 56px 0;
+    color: var(--ink);
+    box-shadow: 0 24px 60px rgba(15,23,42,.22);
+    overflow: hidden;
   }
-  .info-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    align-items: stretch;
+  dialog.info-modal::backdrop {
+    background: rgba(15,23,42,.48);
   }
-  .info-card {
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid var(--border);
     background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 26px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
   }
-  .info-card h2 {
-    margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--ink);
+  .modal-head h2 {
+    margin: 0; font-size: 1.12rem; font-weight: 700; color: var(--ink);
     display: flex; align-items: center; gap: 9px;
   }
-  .info-card .sub { margin: 0; font-size: .88rem; color: var(--muted); }
+  .modal-close {
+    width: 32px; height: 32px; border-radius: 8px;
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    font-size: 1.25rem; line-height: 1; cursor: pointer;
+    display: grid; place-items: center; transition: background-color .15s, color .15s;
+  }
+  .modal-close:hover { background: var(--subtle); color: var(--ink); }
+  .modal-body {
+    padding: 20px 22px 24px;
+    overflow-y: auto;
+    max-height: calc(100vh - 120px);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .modal-body .sub { margin: 0; font-size: .9rem; color: var(--muted); }
   .info-list {
-    margin: 4px 0 0; padding-left: 1.2em;
-    display: flex; flex-direction: column; gap: 7px;
-    font-size: .9rem; color: var(--ink-2);
+    margin: 2px 0 0; padding-left: 1.2em;
+    display: flex; flex-direction: column; gap: 8px;
+    font-size: .92rem; color: var(--ink-2);
   }
   .info-en {
-    margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);
-    font-size: .8rem; color: var(--muted); line-height: 1.55;
+    margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--border);
+    font-size: .82rem; color: var(--muted); line-height: 1.55;
   }
   .support-box {
-    margin-top: auto; padding: 14px 16px;
-    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px;
+    margin-top: 4px; padding: 14px 16px;
+    background: var(--bg); border: 1px solid var(--border-strong); border-radius: 12px;
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   }
   .support-who { font-size: .88rem; color: var(--ink-2); }
@@ -663,7 +676,7 @@
 
   footer {
     border-top: 1px solid var(--border);
-    background: var(--bg);
+    background: var(--surface);
     padding: 26px 20px 38px;
     text-align: center; font-size: .86rem; color: var(--muted);
   }
@@ -676,7 +689,7 @@
 
   @media (max-width: 820px) {
     .topbar-in, .container { padding-left: 18px; padding-right: 18px; }
-    .band, .info-band { padding: 42px 0; }
+    .band { padding: 42px 0; }
     .deck-slide { min-height: auto; padding: 24px 0 72px; }
     .deck-arrow { display: none; }
     .seg-panel { min-height: auto; padding: 20px 18px; }
@@ -685,7 +698,7 @@
     .flow-arrow { transform: rotate(90deg); }
     .flow-arrow.lit { transform: rotate(90deg) scale(1.08); }
     .key-pop { position: static; transform: none; }
-    .bm-grid, .ext-grid, .feat-grid, .info-grid { grid-template-columns: 1fr; }
+    .bm-grid, .ext-grid, .feat-grid { grid-template-columns: 1fr; }
     .nav-links a:not(.nav-cta) { display: none; }
   }
 </style>
@@ -703,8 +716,8 @@
     <div class="nav-links">
       <a href="#demo" data-goto-slide="0">ดูวิธีทำงาน</a>
       <a href="#sandbox">ลองวางคะแนน</a>
-      <a href="#privacy">นโยบายความเป็นส่วนตัว</a>
-      <a href="#support">สนับสนุน</a>
+      <a href="#privacy" data-modal-open="privacy">นโยบายความเป็นส่วนตัว</a>
+      <a href="#support" data-modal-open="support">สนับสนุน</a>
       <a href="#install" class="nav-cta" data-goto-slide="1">เริ่มใช้งานฟรี</a>
     </div>
   </div>
@@ -1016,59 +1029,64 @@
   </section>
     </div>
   </div>
+</main>
 
-  <!-- Privacy Policy & Support -->
-  <div class="info-band">
-    <div class="container">
-      <div class="info-grid">
-        <article class="info-card" id="privacy">
-          <h2>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            นโยบายความเป็นส่วนตัว (Privacy Policy)
-          </h2>
-          <p class="sub">School Bright Excel Paste เคารพความเป็นส่วนตัวของครูและนักเรียนอย่างสูงสุด</p>
-          <ul class="info-list">
-            <li><b>ไม่เก็บและไม่ส่งข้อมูลใด ๆ:</b> เครื่องมือนี้ทำงานภายในเบราว์เซอร์ของคุณ 100% ไม่มีการอ่าน เก็บ บันทึก หรือส่งต่อข้อมูลนักเรียน คะแนน หรือข้อมูลส่วนบุคคลไปยังเซิร์ฟเวอร์ภายนอก</li>
-            <li><b>ขอบเขตการทำงาน:</b> ส่วนขยาย Chrome ทำงานเฉพาะบนหน้ากรอกคะแนนของ SchoolBright เมื่อผู้ใช้กดวาง (<code>Ctrl+V</code> / <code>⌘V</code>) ในช่องกรอกคะแนนเท่านั้น</li>
-            <li><b>สิทธิ์ที่ใช้:</b> ใช้ <code>storage</code> เพื่อจำค่าเปิด/ปิดและความเร็วการกรอกไว้ในเครื่องของคุณเอง และใช้ <code>activeTab</code> เพื่อตรวจว่าหน้าปัจจุบันคือ School Bright หรือไม่สำหรับแสดงสถานะบนหน้าต่าง Popup</li>
-          </ul>
-          <p class="info-en">
-            <b>Privacy Summary (EN):</b> School Bright Excel Paste operates 100% locally in your browser. It does not collect, store, sell, or transmit any user or student data to external servers. Local browser storage is used solely to remember your toggle and paste-speed preference.
-          </p>
-        </article>
+<!-- Privacy Policy Modal -->
+<dialog class="info-modal" id="modal-privacy" aria-labelledby="modal-privacy-title">
+  <div class="modal-head">
+    <h2 id="modal-privacy-title">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      นโยบายความเป็นส่วนตัว (Privacy Policy)
+    </h2>
+    <button type="button" class="modal-close" data-modal-close aria-label="ปิด">&times;</button>
+  </div>
+  <div class="modal-body">
+    <p class="sub">School Bright Excel Paste เคารพความเป็นส่วนตัวของครูและนักเรียนอย่างสูงสุด</p>
+    <ul class="info-list">
+      <li><b>ไม่เก็บและไม่ส่งข้อมูลใด ๆ:</b> เครื่องมือนี้ทำงานภายในเบราว์เซอร์ของคุณ 100% ไม่มีการอ่าน เก็บ บันทึก หรือส่งต่อข้อมูลนักเรียน คะแนน หรือข้อมูลส่วนบุคคลไปยังเซิร์ฟเวอร์ภายนอก</li>
+      <li><b>ขอบเขตการทำงาน:</b> ส่วนขยาย Chrome ทำงานเฉพาะบนหน้ากรอกคะแนนของ SchoolBright เมื่อผู้ใช้กดวาง (<code>Ctrl+V</code> / <code>⌘V</code>) ในช่องกรอกคะแนนเท่านั้น</li>
+      <li><b>สิทธิ์ที่ใช้:</b> ใช้ <code>storage</code> เพื่อจำค่าเปิด/ปิดและความเร็วการกรอกไว้ในเครื่องของคุณเอง และใช้ <code>activeTab</code> เพื่อตรวจว่าหน้าปัจจุบันพร้อมใช้งานหรือไม่สำหรับแสดงสถานะบนหน้าต่าง Popup</li>
+    </ul>
+    <p class="info-en">
+      <b>Privacy Summary (EN):</b> School Bright Excel Paste operates 100% locally in your browser. It does not collect, store, sell, or transmit any user or student data to external servers. Local browser storage is used solely to remember your toggle and paste-speed preference.
+    </p>
+  </div>
+</dialog>
 
-        <article class="info-card" id="support">
-          <h2>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            การสนับสนุนและติดต่อสอบถาม (Support)
-          </h2>
-          <p class="sub">พบปัญหาการใช้งาน ต้องการแนะนำฟีเจอร์ หรือแจ้งข้อผิดพลาด ติดต่อผู้พัฒนาได้โดยตรง</p>
-          <ul class="info-list">
-            <li><b>วางแล้วไม่ทำงาน:</b> ตรวจสอบว่าเปิดสวิตช์ที่ไอคอนส่วนขยายมุมขวาบนอยู่ หรือใน Safari ให้กดบุ๊กมาร์ก 1 ครั้งก่อนกดวาง</li>
-            <li><b>เว็บ School Bright บันทึกไม่ทัน:</b> คลิกไอคอนส่วนขยายแล้วปรับความเร็วการกรอกเป็น <b>ช้า (260 ms)</b></li>
-            <li><b>เผลอคลิกผิดช่อง:</b> กดแป้น <kbd>Esc</kbd> หรือปุ่มสีแดง <b>หยุด</b> มุมขวาล่างเพื่อหยุดการกรอกได้ทันที</li>
-          </ul>
-          <div class="support-box">
-            <div class="support-who">
-              <b>พัฒนาระบบโดย: พีรพิชท์ เกียรติศิริ</b>
-              สอบถาม / แจ้งปัญหาทางอีเมล
-            </div>
-            <a class="btn btn-pri" href="mailto:bherahit.ki@ku.th">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              bherahit.ki@ku.th
-            </a>
-          </div>
-        </article>
+<!-- Support Modal -->
+<dialog class="info-modal" id="modal-support" aria-labelledby="modal-support-title">
+  <div class="modal-head">
+    <h2 id="modal-support-title">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      การสนับสนุนและติดต่อสอบถาม (Support)
+    </h2>
+    <button type="button" class="modal-close" data-modal-close aria-label="ปิด">&times;</button>
+  </div>
+  <div class="modal-body">
+    <p class="sub">พบปัญหาการใช้งาน ต้องการแนะนำฟีเจอร์ หรือแจ้งข้อผิดพลาด ติดต่อผู้พัฒนาได้โดยตรง</p>
+    <ul class="info-list">
+      <li><b>วางแล้วไม่ทำงาน:</b> ตรวจสอบว่าเปิดสวิตช์ที่ไอคอนส่วนขยายมุมขวาบนอยู่ หรือใน Safari ให้กดบุ๊กมาร์ก 1 ครั้งก่อนกดวาง</li>
+      <li><b>เว็บ SchoolBright บันทึกไม่ทัน:</b> คลิกไอคอนส่วนขยายแล้วปรับความเร็วการกรอกเป็น <b>ช้า (260 ms)</b></li>
+      <li><b>เผลอคลิกผิดช่อง:</b> กดแป้น <kbd>Esc</kbd> หรือปุ่มสีแดง <b>หยุด</b> มุมขวาล่างเพื่อหยุดการกรอกได้ทันที</li>
+    </ul>
+    <div class="support-box">
+      <div class="support-who">
+        <b>พัฒนาระบบโดย: พีรพิชท์ เกียรติศิริ</b>
+        สอบถาม / แจ้งปัญหาทางอีเมล
       </div>
+      <a class="btn btn-pri" href="mailto:bherahit.ki@ku.th">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        bherahit.ki@ku.th
+      </a>
     </div>
   </div>
-</main>
+</dialog>
 
 <footer>
   <div class="foot-links">
-    <a href="#privacy">นโยบายความเป็นส่วนตัว</a>
+    <a href="#privacy" data-modal-open="privacy">นโยบายความเป็นส่วนตัว (Privacy Policy)</a>
     <span>·</span>
-    <a href="#support">สนับสนุน (Support)</a>
+    <a href="#support" data-modal-open="support">สนับสนุน (Support)</a>
   </div>
   <div>พัฒนาระบบโดย: พีรพิชท์ เกียรติศิริ | <a href="mailto:bherahit.ki@ku.th">bherahit.ki@ku.th</a></div>
   <div style="margin-top:6px;font-size:.78rem;opacity:.85">เครื่องมือเสริมอิสระเพื่อช่วยอำนวยความสะดวกในการกรอกคะแนน ไม่มีส่วนเกี่ยวข้องอย่างเป็นทางการกับผู้ให้บริการระบบ SchoolBright</div>
@@ -1361,6 +1379,42 @@
     if (document.hidden) animId++;
     else if (demoVisible && curSlide === 0) runDemo(0);
   });
+
+  // 4. Privacy & Support modals (also auto-open via #privacy / #support URL hash)
+  const modals = {
+    privacy: document.getElementById('modal-privacy'),
+    support: document.getElementById('modal-support')
+  };
+  function openModal(name) {
+    const dlg = modals[name];
+    if (!dlg) return;
+    Object.values(modals).forEach(m => { if (m && m !== dlg && m.open) m.close(); });
+    if (!dlg.open) dlg.showModal();
+  }
+  document.querySelectorAll('[data-modal-open]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      const name = el.dataset.modalOpen;
+      history.replaceState(null, '', '#' + name);
+      openModal(name);
+    });
+  });
+  Object.values(modals).forEach(dlg => {
+    if (!dlg) return;
+    dlg.querySelector('[data-modal-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => {
+      if (location.hash === '#privacy' || location.hash === '#support') {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    });
+  });
+  function checkHashModal() {
+    const h = location.hash.replace('#', '');
+    if (modals[h]) openModal(h);
+  }
+  window.addEventListener('hashchange', checkHashModal);
+  checkHashModal();
 
   stepPills.forEach((btn, idx) => btn.addEventListener('click', () => runDemo(idx)));
   document.getElementById('replayBtn').addEventListener('click', () => runDemo(0));
