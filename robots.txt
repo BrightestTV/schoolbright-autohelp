@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brightesttv.github.io/schoolbright-excel-paste/sitemap.xml
