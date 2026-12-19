@@ -1,4 +1,4 @@
-# School Bright Excel Paste
+# School Bright AutoHelp — ตัวช่วยวางคะแนนอัตโนมัติจาก Excel
 
 ส่วนขยาย Google Chrome ฟรีสำหรับวางคะแนนจาก Excel ลงระบบ School Bright อัตโนมัติ
 
