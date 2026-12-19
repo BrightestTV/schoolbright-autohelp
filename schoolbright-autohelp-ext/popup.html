@@ -206,8 +206,36 @@
     color: #EA580C;
     font-weight: 600;
     text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
   }
   .open-link:hover { text-decoration: underline; }
+  .qr-panel {
+    display: none;
+    padding: 12px 16px 14px;
+    background: #FFF7ED;
+    border-top: 1px solid #FED7AA;
+    text-align: center;
+  }
+  .qr-panel.open { display: block; }
+  .qr-panel p {
+    font-size: 11.5px;
+    color: #7C2D12;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+  .qr-panel img {
+    width: 196px;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #FED7AA;
+    background: #fff;
+    display: block;
+    margin: 0 auto;
+  }
 </style>
 </head>
 <body>
@@ -249,8 +277,13 @@
     </div>
   </div>
 
+  <div class="qr-panel" id="qrPanel">
+    <p>เครื่องมือนี้ใช้ฟรีครับ ถ้าช่วยประหยัดเวลาตอนกรอกคะแนนได้ อยากเลี้ยงขนมเป็นกำลังใจสแกน QR ด้านล่างได้เลยครับ</p>
+    <img src="promptpay-qr.jpg" alt="QR Code พร้อมเพย์ พีรพิชท์ เกียรติศิริ">
+  </div>
+
   <div class="foot">
-    <a class="open-link" href="https://brightesttv.github.io/schoolbright-autohelp/#donate" target="_blank" rel="noopener">เลี้ยงขนมผู้พัฒนา</a>
+    <button type="button" class="open-link" id="toggleQrBtn">เลี้ยงขนมผู้พัฒนา ▾</button>
     <a class="open-link" href="https://brightesttv.github.io/schoolbright-autohelp/" target="_blank" rel="noopener">วิธีใช้งาน ↗</a>
   </div>
 

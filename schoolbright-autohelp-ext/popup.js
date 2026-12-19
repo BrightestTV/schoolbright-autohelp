@@ -57,4 +57,13 @@
       renderSpeed(ms);
     });
   });
+
+  const qrBtn = document.getElementById('toggleQrBtn');
+  const qrPanel = document.getElementById('qrPanel');
+  if (qrBtn && qrPanel) {
+    qrBtn.addEventListener('click', () => {
+      const open = qrPanel.classList.toggle('open');
+      qrBtn.textContent = open ? 'ซ่อน QR เลี้ยงขนม ▴' : 'เลี้ยงขนมผู้พัฒนา ▾';
+    });
+  }
 })();

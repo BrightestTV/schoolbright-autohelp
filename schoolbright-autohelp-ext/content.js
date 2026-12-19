@@ -29,7 +29,27 @@
     toast('พร้อมวางคะแนนจาก Excel — คลิกช่องแรกแล้วกด Ctrl+V / Cmd+V', '#15803D');
   }
 
-  function toast(msg, bg, canStop) {
+  function showQrCard() {
+    let card = document.getElementById('sbQrCard');
+    if (card) { card.remove(); return; }
+    const qrUrl = (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getURL)
+      ? chrome.runtime.getURL('promptpay-qr.jpg') : '';
+    if (!qrUrl) return;
+    card = document.createElement('div');
+    card.id = 'sbQrCard';
+    card.style.cssText = 'position:fixed;bottom:70px;right:20px;z-index:2147483647;width:252px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px 16px 16px;box-shadow:0 16px 40px rgba(15,23,42,.22);font:500 13px/1.45 -apple-system,BlinkMacSystemFont,Sarabun,sans-serif;color:#1E293B;text-align:center';
+    card.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
+        '<b style="font-size:13.5px;color:#EA580C">เลี้ยงขนมผู้พัฒนา</b>' +
+        '<button type="button" id="sbQrClose" aria-label="ปิด" style="border:0;background:transparent;color:#64748B;font:700 18px/1 inherit;cursor:pointer;padding:0 4px">&times;</button>' +
+      '</div>' +
+      '<p style="margin:0 0 10px;font-size:12px;color:#475569">ใช้ฟรีครับ ถ้าช่วยประหยัดเวลาได้ อยากเลี้ยงขนมเป็นกำลังใจสแกน QR ได้เลยครับ</p>' +
+      '<img src="' + qrUrl + '" alt="PromptPay QR" style="width:196px;height:auto;border-radius:10px;border:1px solid #E2E8F0;display:block;margin:0 auto">';
+    document.body.appendChild(card);
+    card.querySelector('#sbQrClose').onclick = () => card.remove();
+  }
+
+  function toast(msg, bg, canStop, showDonate) {
     let el = document.getElementById('sbPasteToast');
     if (!el) {
       el = document.createElement('div');
@@ -39,14 +59,26 @@
     }
     el.style.background = bg || '#EA580C';
     el.style.opacity = '1';
-    el.innerHTML = '<span></span>' + (canStop ? '<button type="button" id="sbStopBtn" style="border:0;background:#DC2626;color:#fff;font:700 13px/1 inherit;padding:6px 12px;border-radius:7px;cursor:pointer">หยุด (Esc)</button>' : '');
+    el.style.pointerEvents = 'auto';
+    let btnHtml = '';
+    if (canStop) btnHtml = '<button type="button" id="sbStopBtn" style="border:0;background:#DC2626;color:#fff;font:700 13px/1 inherit;padding:6px 12px;border-radius:7px;cursor:pointer">หยุด (Esc)</button>';
+    else if (showDonate) btnHtml = '<button type="button" id="sbDonateBtn" style="border:0;background:#fff;color:#15803D;font:700 12.5px/1 inherit;padding:6px 11px;border-radius:7px;cursor:pointer">เลี้ยงขนมผู้พัฒนา</button>';
+    el.innerHTML = '<span></span>' + btnHtml;
     el.firstChild.textContent = msg;
     const sb = el.querySelector('#sbStopBtn');
     if (sb) sb.onclick = () => { stopFlag = true; };
+    const db = el.querySelector('#sbDonateBtn');
+    if (db) db.onclick = () => { clearTimeout(el._t); showQrCard(); };
     clearTimeout(el._t);
-    if (!canStop) el._t = setTimeout(() => { el.style.opacity = '0'; }, 3500);
+    if (!canStop) el._t = setTimeout(() => { el.style.opacity = '0'; el.style.pointerEvents = 'none'; }, showDonate ? 6500 : 3500);
   }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && running) stopFlag = true; }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (running) stopFlag = true;
+      const card = document.getElementById('sbQrCard');
+      if (card) card.remove();
+    }
+  }, true);
 
   function rowInputs(tr) {
     return [...tr.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([disabled]):not([readonly])')]
@@ -144,6 +176,11 @@
       if (i < plan.length - 1) await new Promise(r => setTimeout(r, delayMs));
     }
     running = false;
-    toast(stopFlag ? ('หยุดแล้ว (วางไปแล้ว ' + done + ' / ' + plan.length + ' ช่อง)') : ('วางคะแนนครบ ' + done + ' ช่องแล้ว!'), stopFlag ? '#B45309' : '#15803D');
+    toast(
+      stopFlag ? ('หยุดแล้ว (วางไปแล้ว ' + done + ' / ' + plan.length + ' ช่อง)') : ('วางคะแนนครบ ' + done + ' ช่องแล้ว!'),
+      stopFlag ? '#B45309' : '#15803D',
+      false,
+      !stopFlag && done >= 10
+    );
   }, true);
 })();
