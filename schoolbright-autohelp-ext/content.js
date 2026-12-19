@@ -6,8 +6,13 @@
   let running = false, stopFlag = false;
   let enabled = true, delayMs = 150;
   let barDismissed = false, qrDismissed = false;
+  let onGradebook = false;
 
   const isTop = window === window.top;
+
+  function hasGradebookTable() {
+    return !!document.querySelector('tbody input[data-nav-row][data-nav-col], input[data-testid^="cell-"]');
+  }
 
   function removeQrCard(markDismissed) {
     const card = document.getElementById('sbQrCard');
@@ -43,6 +48,12 @@
       document.body.appendChild(el);
     }
     return el;
+  }
+
+  function hideBar() {
+    const el = document.getElementById('sbPasteToast');
+    if (el) el.style.display = 'none';
+    removeQrCard(false);
   }
 
   function renderBar({ msg, bg, dot, canStop, showDonate, closable }) {
@@ -81,7 +92,8 @@
   }
 
   function showReadyBar() {
-    if (!isTop || barDismissed) return;
+    if (!isTop || barDismissed || running) return;
+    if (!onGradebook) { hideBar(); return; }
     if (!enabled) {
       renderBar({ msg: 'หยุดใช้งานวางคะแนนชั่วคราว', bg: '#475569', dot: '#FBBF24', closable: true });
       return;
@@ -89,10 +101,29 @@
     renderBar({ msg: 'พร้อมวางคะแนนจาก Excel (Ctrl+V)', bg: '#15803D', dot: '#86EFAC', closable: true });
   }
 
+  // Watch Next.js SPA navigation so the green bar appears automatically on gradebook pages only
+  function syncGradebookState() {
+    const found = hasGradebookTable();
+    if (found !== onGradebook) {
+      onGradebook = found;
+      if (onGradebook) barDismissed = false;
+      showReadyBar();
+    }
+  }
+  if (isTop) {
+    let checkTimer = null;
+    const obs = new MutationObserver(() => {
+      if (checkTimer) return;
+      checkTimer = setTimeout(() => { checkTimer = null; syncGradebookState(); }, 250);
+    });
+    if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+  }
+
   if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
     chrome.storage.local.get({ enabled: true, delayMs: 150 }, res => {
       enabled = res.enabled !== false;
       delayMs = Number(res.delayMs) || 150;
+      onGradebook = hasGradebookTable();
       showReadyBar();
     });
     chrome.storage.onChanged.addListener((changes, area) => {
@@ -101,11 +132,13 @@
         enabled = changes.enabled.newValue !== false;
         if (!enabled && running) stopFlag = true;
         barDismissed = false;
+        onGradebook = hasGradebookTable();
         showReadyBar();
       }
       if (changes.delayMs) delayMs = Number(changes.delayMs) || 150;
     });
   } else {
+    onGradebook = hasGradebookTable();
     showReadyBar();
   }
 
@@ -117,8 +150,22 @@
   }, true);
 
   function rowInputs(tr) {
-    return [...tr.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([disabled]):not([readonly])')]
+    return [...tr.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([disabled]):not([readonly]):not([role="combobox"])')]
       .filter(el => el.offsetParent !== null);
+  }
+  function cellAtCol(tr, colIdx, useNavCol) {
+    if (useNavCol) {
+      const el = tr.querySelector('input[data-nav-col="' + colIdx + '"]:not([disabled]):not([readonly])');
+      return (el && el.offsetParent !== null) ? el : null;
+    }
+    const ins = rowInputs(tr);
+    return ins[colIdx] || null;
+  }
+  function rowHasActiveCell(tr, startCol, useNavCol) {
+    if (useNavCol) {
+      return !!tr.querySelector('input[data-nav-col="' + startCol + '"]:not([disabled]):not([readonly])');
+    }
+    return rowInputs(tr).length > startCol;
   }
   function rowSid(tr) {
     const cells = [...tr.querySelectorAll('td, [role="cell"]')];
@@ -147,16 +194,19 @@
     if (!enabled) return;
     const target = e.target;
     if (!target || target.tagName !== 'INPUT') return;
+    // Do not intercept paste in max-score header row (data-nav-row="-1") or search/combobox inputs
+    if (target.dataset.navRow === '-1' || target.getAttribute('role') === 'combobox') return;
+
     const raw = (e.clipboardData || window.clipboardData)?.getData('text') || '';
     if (!raw.includes('\n') && !raw.includes('\t')) return;
 
     const tr0 = target.closest('tr, [role="row"]');
-    const tbl = target.closest('table, tbody, [role="table"], [role="rowgroup"]');
+    const tbl = target.closest('tbody, [role="rowgroup"]') || target.closest('table, [role="table"]');
     if (!tr0 || !tbl) return;
 
-    const ins0 = rowInputs(tr0);
-    const startCol = ins0.indexOf(target);
-    if (startCol < 0) return;
+    const useNavCol = target.hasAttribute('data-nav-col') && target.dataset.navCol !== '';
+    const startCol = useNavCol ? Number(target.dataset.navCol) : rowInputs(tr0).indexOf(target);
+    if (Number.isNaN(startCol) || startCol < 0) return;
 
     e.preventDefault();
     const rawLines = raw.replace(/\r/g, '').split('\n');
@@ -179,17 +229,26 @@
         else if (cols.length >= 3 && /^\d{1,2}$/.test(cols[0]) && /^\d{4,10}$/.test(cols[1])) { sid = cols[1]; vals = cols.slice(2); }
         const tr = bySid.get(sid);
         if (!tr) continue;
-        const ins = rowInputs(tr);
-        vals.forEach((v, i) => { if (ins[startCol + i] && v !== '' && v !== '-') plan.push({ el: ins[startCol + i], val: v }); });
+        vals.forEach((v, i) => {
+          if (v === '' || v === '-') return;
+          const el = cellAtCol(tr, startCol + i, useNavCol);
+          if (el) plan.push({ el, val: v });
+        });
       }
     } else {
       let rIdx = startRowIdx;
       for (const cols of grid) {
         const isBlank = cols.every(v => v === '' || v === '-');
         while (rIdx < allTrs.length) {
-          const ins = rowInputs(allTrs[rIdx]);
-          if (ins.length > startCol) {
-            if (!isBlank) cols.forEach((v, i) => { if (ins[startCol + i] && v !== '' && v !== '-') plan.push({ el: ins[startCol + i], val: v }); });
+          const tr = allTrs[rIdx];
+          if (rowHasActiveCell(tr, startCol, useNavCol)) {
+            if (!isBlank) {
+              cols.forEach((v, i) => {
+                if (v === '' || v === '-') return;
+                const el = cellAtCol(tr, startCol + i, useNavCol);
+                if (el) plan.push({ el, val: v });
+              });
+            }
             rIdx++;
             break;
           }
