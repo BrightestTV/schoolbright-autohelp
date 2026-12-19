@@ -3,7 +3,7 @@
 ส่วนขยาย Google Chrome ฟรีสำหรับวางคะแนนจาก Excel ลงระบบ School Bright อัตโนมัติ
 
 - **ติดตั้งฟรีบน Chrome Web Store:** https://chromewebstore.google.com/detail/npahknelblcilangonedjcefjdcfcdpk
-- **หน้าเว็บแนะนำและทดลองใช้งาน:** https://brightesttv.github.io/schoolbright-excel-paste/
+- **หน้าเว็บแนะนำและทดลองใช้งาน:** https://brightesttv.github.io/schoolbright-autohelp/
 
 ### คุณสมบัติเด่น
 - คัดลอกคะแนนจาก Excel แล้วกด `Ctrl+V` / `⌘V` วางลงตารางกรอกคะแนนได้ครบทั้งห้อง

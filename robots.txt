@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://brightesttv.github.io/schoolbright-excel-paste/sitemap.xml
+Sitemap: https://brightesttv.github.io/schoolbright-autohelp/sitemap.xml
