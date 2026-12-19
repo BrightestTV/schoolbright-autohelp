@@ -120,70 +120,24 @@
   .nav-links a.nav-cta { background: var(--navy); color: #fff; font-weight: 600; }
   .nav-links a.nav-cta:hover { background: var(--navy-h); }
 
-  /* Full-screen 2-slide horizontal deck */
-  .deck-wrap {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
+  /* Full-screen landing bands */
+  .band { width: 100%; padding: 64px 0; scroll-margin-top: 56px; }
+  .band-hero {
+    min-height: calc(100vh - 54px);
+    display: flex; flex-direction: column;
+    padding: 28px 0 42px;
     border-bottom: 1px solid var(--border);
     background-color: var(--bg);
     background-image: radial-gradient(rgba(120,113,108,.18) 1px, transparent 1px);
     background-size: 24px 24px;
+    scroll-margin-top: 56px;
   }
-  .deck-track {
-    display: flex;
-    width: 200%;
-    transition: transform .52s cubic-bezier(.22,1,.36,1);
-    will-change: transform;
-  }
-  .deck-slide {
-    width: 50%;
-    flex-shrink: 0;
-    min-height: calc(100vh - 54px);
-    display: flex;
-    flex-direction: column;
-    padding: 24px 0 74px;
-  }
-  .deck-slide > .container { margin-top: auto; margin-bottom: auto; }
-  .deck-slide-install {
+  .band-hero > .container { margin-top: auto; margin-bottom: auto; }
+  .band-install {
     background: linear-gradient(180deg, #FFFFFF 0%, #FAFAF9 100%);
+    border-bottom: 1px solid var(--border);
   }
-
-  .deck-arrow {
-    position: absolute; top: 50%; transform: translateY(-50%); z-index: 12;
-    width: 44px; height: 44px; border-radius: 50%;
-    border: 1px solid var(--border-strong); background: rgba(255,255,255,.96); color: var(--ink);
-    display: grid; place-items: center; cursor: pointer;
-    box-shadow: 0 2px 6px rgba(15,23,42,.06), 0 8px 20px rgba(15,23,42,.08);
-    transition: background-color .16s, border-color .16s, color .16s, opacity .2s, transform .16s;
-  }
-  .deck-arrow:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .deck-arrow.prev { left: 18px; }
-  .deck-arrow.prev:hover { transform: translateY(-50%) translateX(-2px); }
-  .deck-arrow.next { right: 18px; }
-  .deck-arrow.next:hover { transform: translateY(-50%) translateX(2px); }
-  .deck-arrow.off { opacity: 0; pointer-events: none; }
-
-  .deck-nav {
-    position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 12;
-    display: inline-flex; align-items: center; gap: 4px;
-    background: #FFFFFF; border: 1px solid var(--border-strong);
-    padding: 4px; border-radius: 99px;
-    box-shadow: 0 2px 8px rgba(15,23,42,.06), 0 10px 24px rgba(15,23,42,.08);
-  }
-  .deck-dot {
-    border: 0; background: transparent; color: var(--muted);
-    font: inherit; font-size: .82rem; font-weight: 600;
-    padding: 7px 16px; border-radius: 99px; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 6px;
-    transition: background-color .18s, color .18s;
-  }
-  .deck-dot:hover { color: var(--ink); }
-  .deck-dot.active { background: var(--navy); color: #fff; box-shadow: 0 2px 6px rgba(234,88,12,.26); }
-
-  /* Full-screen landing bands */
-  .band { width: 100%; padding: 64px 0; }
-  .container { max-width: 1220px; width: 100%; margin: 0 auto; padding: 0 56px; }
+  .container { max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 36px; }
 
   /* Hero */
   .hero { padding: 0 0 20px; text-align: center; }
@@ -766,8 +720,8 @@
       School Bright Excel Paste
     </a>
     <div class="nav-links">
-      <a href="#demo" data-goto-slide="0">ดูวิธีทำงาน</a>
-      <a href="#install" data-goto-slide="1">วิธีติดตั้ง</a>
+      <a href="#demo">ดูวิธีทำงาน</a>
+      <a href="#install">วิธีติดตั้ง</a>
       <a href="#sandbox">ลองวางคะแนน</a>
       <a href="#privacy" data-modal-open="privacy">นโยบายความเป็นส่วนตัว</a>
       <a href="#support" data-modal-open="support">สนับสนุน</a>
@@ -777,18 +731,9 @@
 </nav>
 
 <main>
-  <div class="deck-wrap" id="deckWrap">
-    <button type="button" class="deck-arrow prev off" id="deckPrev" aria-label="สไลด์ก่อนหน้า">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-    </button>
-    <button type="button" class="deck-arrow next" id="deckNext" aria-label="สไลด์ถัดไป">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-    </button>
-
-    <div class="deck-track" id="deckTrack">
-      <!-- Slide 1: Hero + Animated Demo -->
-      <div class="deck-slide" id="slide-0">
-        <div class="container">
+  <!-- Section 1: Hero + Animated Demo -->
+  <div class="band-hero" id="demo">
+    <div class="container">
       <section class="hero">
         <h1>ก๊อปคะแนนจาก Excel<br>แล้วกดวางลง <span class="hl">School Bright</span> ได้ทันที</h1>
         <p class="hero-lead">ไม่ต้องนั่งพิมพ์ทีละช่อง ไม่ต้องกดลูกศรลงทีละคน แค่ลากคลุมใน Excel แล้วกด <b>Ctrl+V / ⌘V</b> ตัวช่วยจะไล่กรอกให้ครบทั้งห้อง ข้ามนักเรียนลาออกให้อัตโนมัติ</p>
@@ -809,7 +754,7 @@
       </section>
 
       <!-- Animated visual how-to demo -->
-      <section class="stage-wrap" id="demo">
+      <section class="stage-wrap">
     <div class="stage">
       <div class="stage-head">
         <div class="step-tabs" role="tablist">
@@ -884,12 +829,12 @@
       </div>
     </div>
   </section>
-        </div>
-      </div>
+    </div>
+  </div>
 
-      <!-- Slide 2: Install Chrome Extension -->
-      <div class="deck-slide deck-slide-install" id="install">
-        <div class="container">
+  <!-- Section 2: Install Chrome Extension -->
+  <div class="band band-install" id="install">
+    <div class="container">
   <section class="section">
     <div class="sec-head center">
       <h2>ติดตั้งส่วนขยายฟรีบน Google Chrome</h2>
@@ -979,13 +924,6 @@
       </div>
     </div>
   </section>
-        </div>
-      </div>
-    </div>
-
-    <div class="deck-nav" role="tablist" aria-label="สลับหน้าจอ">
-      <button type="button" class="deck-dot active" data-slide="0">1. ดูวิธีทำงาน</button>
-      <button type="button" class="deck-dot" data-slide="1">2. ติดตั้ง Chrome Extension</button>
     </div>
   </div>
 
@@ -1216,50 +1154,7 @@
     document.querySelectorAll('.sb-inp').forEach(i => { i.value = ''; });
   });
 
-  // 2. Full-screen 2-slide horizontal deck
-  const deckWrap = document.getElementById('deckWrap');
-  const deckTrack = document.getElementById('deckTrack');
-  const deckPrev = document.getElementById('deckPrev');
-  const deckNext = document.getElementById('deckNext');
-  const deckDots = [...document.querySelectorAll('.deck-dot')];
-  let curSlide = 0;
-
-  function goSlide(idx, scrollTop) {
-    curSlide = idx === 1 ? 1 : 0;
-    deckTrack.style.transform = curSlide ? 'translate3d(-50%, 0, 0)' : 'translate3d(0, 0, 0)';
-    deckPrev.classList.toggle('off', curSlide === 0);
-    deckNext.classList.toggle('off', curSlide === 1);
-    deckDots.forEach((d, i) => d.classList.toggle('active', i === curSlide));
-    if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (curSlide === 0 && demoVisible && !document.hidden) runDemo(0);
-    else if (curSlide !== 0) animId++;
-  }
-
-  deckPrev.addEventListener('click', () => goSlide(0));
-  deckNext.addEventListener('click', () => goSlide(1));
-  deckDots.forEach((d, i) => d.addEventListener('click', () => goSlide(i)));
-  document.querySelectorAll('[data-goto-slide]').forEach(a => {
-    a.addEventListener('click', e => {
-      e.preventDefault();
-      goSlide(Number(a.dataset.gotoSlide), true);
-    });
-  });
-  document.addEventListener('keydown', e => {
-    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-    if (e.key === 'ArrowRight' && curSlide === 0 && window.scrollY < 300) goSlide(1);
-    else if (e.key === 'ArrowLeft' && curSlide === 1 && window.scrollY < 300) goSlide(0);
-  });
-
-  // 2b. Install tabs
-  const segBtns = [...document.querySelectorAll('.seg-btn')];
-  segBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      segBtns.forEach(b => b.classList.toggle('active', b === btn));
-      document.querySelectorAll('.seg-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + btn.dataset.tab));
-    });
-  });
-
-  // 3. Smooth animated visual demo
+  // 2. Smooth animated visual demo
   const exTbl = document.getElementById('animExcel');
   const exCells = [...exTbl.querySelectorAll('[data-ex]')];
   const sbPills = [...document.querySelectorAll('[data-sb]')];
@@ -1361,20 +1256,20 @@
     stageToastMsg.textContent = 'วางคะแนนครบ 8 ช่องแล้ว!';
 
     if (!(await wait(3200, id))) return;
-    if (demoVisible && curSlide === 0 && !document.hidden) runDemo(0);
+    if (demoVisible && !document.hidden) runDemo(0);
   }
 
   // Pause animation automatically when scrolled away or tab hidden (0% CPU)
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
       const vis = entries[0].isIntersecting;
-      if (vis && !demoVisible) { demoVisible = true; if (curSlide === 0) runDemo(0); }
+      if (vis && !demoVisible) { demoVisible = true; runDemo(0); }
       else if (!vis) { demoVisible = false; animId++; }
-    }, { threshold: 0.15 }).observe(deckWrap);
+    }, { threshold: 0.15 }).observe(document.getElementById('demo'));
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) animId++;
-    else if (demoVisible && curSlide === 0) runDemo(0);
+    else if (demoVisible) runDemo(0);
   });
 
   // 4. Privacy & Support modals (also auto-open via #privacy / #support URL hash)
