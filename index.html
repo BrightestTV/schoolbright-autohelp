@@ -732,9 +732,7 @@
     <div class="nav-links">
       <a href="#demo">ดูวิธีทำงาน</a>
       <a href="#install">วิธีติดตั้ง</a>
-      <a href="#sandbox">ลองวางคะแนน</a>
-      <a href="#privacy" data-modal-open="privacy">นโยบายความเป็นส่วนตัว</a>
-      <a href="#support" data-modal-open="support">สนับสนุน</a>
+      <a href="#donate" data-modal-open="donate">เลี้ยงขนมผู้พัฒนา</a>
       <a href="https://chromewebstore.google.com/detail/npahknelblcilangonedjcefjdcfcdpk" target="_blank" rel="noopener" class="nav-cta">เพิ่มใน Chrome ฟรี ↗</a>
     </div>
   </div>
@@ -940,53 +938,6 @@
   </section>
     </div>
   </div>
-
-  <!-- Live interactive sandbox -->
-  <div class="band" id="sandbox">
-    <div class="container">
-  <section class="section">
-    <div class="sec-head">
-      <h2>ลองวางของจริงตรงนี้ได้เลย</h2>
-      <p>หน้านี้เปิดระบบไว้ให้ลองเล่นแล้ว กดปุ่มคัดลอกตัวอย่างด้านล่าง แล้วคลิกช่องแรกในตารางกด <b>Ctrl+V / ⌘V</b></p>
-    </div>
-
-    <div class="sandbox-card">
-      <div class="sandbox-bar">
-        <div class="bm-actions">
-          <button type="button" class="btn btn-pri" id="copySampleBtn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            คัดลอกคะแนนตัวอย่าง (5 คน · 2 ช่อง)
-          </button>
-          <span id="sampleMsg" class="ok-msg"></span>
-        </div>
-        <button type="button" class="btn" id="clearDemo">ล้างช่องทดสอบ</button>
-      </div>
-
-      <div class="sandbox-tbl-wrap">
-        <table class="live-tbl">
-          <thead>
-            <tr>
-              <th class="c" style="width:64px">ลำดับ</th>
-              <th style="width:110px">รหัสนักเรียน</th>
-              <th>ชื่อ-นามสกุล</th>
-              <th class="c" style="width:110px">หน่วย 1 (10)</th>
-              <th class="c" style="width:110px">หน่วย 2 (20)</th>
-              <th class="c" style="width:110px">หน่วย 3</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="c">1</td><td>10001</td><td>สมชาย ใจดี</td><td class="c"><input type="text" class="sb-inp" placeholder="คลิกนี่"></td><td class="c"><input type="text" class="sb-inp"></td><td class="c"><input type="text" class="sb-inp"></td></tr>
-            <tr><td class="c">2</td><td>10002</td><td>สมหญิง รักเรียน</td><td class="c"><input type="text" class="sb-inp"></td><td class="c"><input type="text" class="sb-inp"></td><td class="c"><input type="text" class="sb-inp"></td></tr>
-            <tr><td class="c">3</td><td>10003</td><td>มานะ พากเพียร</td><td class="c"><input type="text" class="sb-inp"></td><td class="c"><input type="text" class="sb-inp"></td><td class="c"><input type="text" class="sb-inp"></td></tr>
-            <tr class="out"><td class="c">4</td><td>10004</td><td>มานี ใจงาม (ลาออก)</td><td class="c" colspan="3" style="font-size:.82rem">ไม่มีช่องกรอก — ระบบจะข้ามแถวนี้ให้อัตโนมัติ</td></tr>
-            <tr><td class="c">5</td><td>10005</td><td>ปิติ สุขใจ</td><td class="c"><input type="text" class="sb-inp"></td><td class="c"><input type="text" class="sb-inp"></td><td class="c"><input type="text" class="sb-inp"></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-    </div>
-  </div>
 </main>
 
 <!-- Privacy Policy Modal -->
@@ -1069,125 +1020,9 @@
   <div style="margin-top:6px;font-size:.78rem;opacity:.85">เครื่องมือเสริมที่พัฒนาขึ้นเอง ไม่ได้เกี่ยวข้องกับผู้ให้บริการระบบ SchoolBright</div>
 </footer>
 
-<script id="bmSource" type="text/plain">
-(() => {
-  if (window.__sbExcelPasteOn) { alert('เปิดโหมดวางคะแนนจาก Excel อยู่แล้ว — คลิกช่องแรกแล้วกด Cmd+V / Ctrl+V ได้เลย'); return; }
-  window.__sbExcelPasteOn = true;
-  const nativeSet = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-  let running = false, stopFlag = false;
-  function toast(msg, bg, canStop) {
-    let el = document.getElementById('sbPasteToast');
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'sbPasteToast';
-      el.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:2147483647;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px;color:#fff;font:600 14px/1.4 -apple-system,BlinkMacSystemFont,Sarabun,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:opacity .25s';
-      document.body.appendChild(el);
-    }
-    el.style.background = bg || '#12365C'; el.style.opacity = '1';
-    el.innerHTML = '<span></span>' + (canStop ? '<button type="button" id="sbStopBtn" style="border:0;background:#DC2626;color:#fff;font:700 13px/1 inherit;padding:6px 12px;border-radius:7px;cursor:pointer">หยุด (Esc)</button>' : '');
-    el.firstChild.textContent = msg;
-    const sb = el.querySelector('#sbStopBtn'); if (sb) sb.onclick = () => { stopFlag = true; };
-    clearTimeout(el._t); if (!canStop) el._t = setTimeout(() => { el.style.opacity = '0'; }, 3500);
-  }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && running) stopFlag = true; }, true);
-  function rowInputs(tr) {
-    return [...tr.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([disabled]):not([readonly])')].filter(el => el.offsetParent !== null);
-  }
-  function rowSid(tr) {
-    for (const c of [...tr.querySelectorAll('td, [role="cell"]')].slice(0, 4)) {
-      const m = (c.textContent || '').trim().match(/^\d{4,10}$/); if (m) return m[0];
-    }
-    const m = (tr.textContent || '').match(/\b(\d{5,10})\b/); return m ? m[1] : '';
-  }
-  function setVal(el, val) {
-    el.focus(); nativeSet.call(el, String(val));
-    el.dispatchEvent(new Event('input', { bubbles: true }));
-    el.dispatchEvent(new Event('change', { bubbles: true }));
-    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
-    el.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
-    el.blur();
-    const prev = el.style.backgroundColor; el.style.transition = 'background-color .25s'; el.style.backgroundColor = '#DCFCE7';
-    setTimeout(() => { el.style.backgroundColor = prev; }, 900);
-  }
-  document.addEventListener('paste', async e => {
-    const target = e.target;
-    if (!target || target.tagName !== 'INPUT') return;
-    const raw = (e.clipboardData || window.clipboardData)?.getData('text') || '';
-    if (!raw.includes('\n') && !raw.includes('\t')) return;
-    const tr0 = target.closest('tr, [role="row"]'), tbl = target.closest('table, tbody, [role="table"], [role="rowgroup"]');
-    if (!tr0 || !tbl) return;
-    const startCol = rowInputs(tr0).indexOf(target); if (startCol < 0) return;
-    e.preventDefault();
-    const rawLines = raw.replace(/\r/g, '').split('\n');
-    while (rawLines.length && rawLines[rawLines.length - 1] === '') rawLines.pop();
-    const grid = rawLines.map(l => l.split('\t').map(s => s.trim()));
-    const allTrs = [...tbl.querySelectorAll('tr, [role="row"]')].filter(tr => tr.querySelector('td, [role="cell"]'));
-    const startRowIdx = allTrs.indexOf(tr0); if (startRowIdx < 0) return;
-    const hasSid = grid.some(c => (c.length >= 2 && /^\d{4,10}$/.test(c[0])) || (c.length >= 3 && /^\d{1,2}$/.test(c[0]) && /^\d{4,10}$/.test(c[1])));
-    const plan = [];
-    if (hasSid) {
-      const bySid = new Map(); allTrs.forEach(tr => { const s = rowSid(tr); if (s) bySid.set(s, tr); });
-      for (const cols of grid) {
-        let sid = '', vals = [];
-        if (cols.length >= 2 && /^\d{4,10}$/.test(cols[0])) { sid = cols[0]; vals = cols.slice(1); }
-        else if (cols.length >= 3 && /^\d{1,2}$/.test(cols[0]) && /^\d{4,10}$/.test(cols[1])) { sid = cols[1]; vals = cols.slice(2); }
-        const tr = bySid.get(sid); if (!tr) continue;
-        const ins = rowInputs(tr);
-        vals.forEach((v, i) => { if (ins[startCol + i] && v !== '' && v !== '-') plan.push({ el: ins[startCol + i], val: v }); });
-      }
-    } else {
-      let rIdx = startRowIdx;
-      for (const cols of grid) {
-        const isBlank = cols.every(v => v === '' || v === '-');
-        while (rIdx < allTrs.length) {
-          const ins = rowInputs(allTrs[rIdx]);
-          if (ins.length > startCol) {
-            if (!isBlank) cols.forEach((v, i) => { if (ins[startCol + i] && v !== '' && v !== '-') plan.push({ el: ins[startCol + i], val: v }); });
-            rIdx++; break;
-          }
-          rIdx++; if (isBlank) break;
-        }
-      }
-    }
-    if (!plan.length) { toast('ไม่พบช่องที่จะกรอก', '#B45309'); return; }
-    if (running) return;
-    running = true; stopFlag = false;
-    let done = 0;
-    for (let i = 0; i < plan.length; i++) {
-      if (stopFlag) break;
-      plan[i].el.scrollIntoView({ block: 'nearest' }); setVal(plan[i].el, plan[i].val);
-      done++;
-      toast('กำลังวางคะแนน ' + done + ' / ' + plan.length + ' ช่อง…', '#EA580C', true);
-      if (i < plan.length - 1) await new Promise(r => setTimeout(r, 150));
-    }
-    running = false;
-    toast(stopFlag ? ('หยุดแล้ว (วางไปแล้ว ' + done + ' / ' + plan.length + ' ช่อง)') : ('วางคะแนนครบ ' + done + ' ช่องแล้ว!'), stopFlag ? '#B45309' : '#15803D');
-  }, true);
-})();
-</script>
-
 <script>
 (() => {
-  // 1. Activate live engine on sandbox
-  const src = document.getElementById('bmSource').textContent.trim();
-  new Function(src)();
-
-  // Sample copy + clear sandbox
-  const sampleData = '9\t15\n10\t16\n9\t15\n\n10\t16';
-  document.getElementById('copySampleBtn').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(sampleData);
-      document.getElementById('sampleMsg').textContent = 'คัดลอกแล้ว — คลิกช่องแรกด้านล่างแล้วกด Ctrl+V / ⌘V ได้เลย';
-      const firstInp = document.querySelector('.sb-inp');
-      if (firstInp) firstInp.focus();
-      setTimeout(() => { document.getElementById('sampleMsg').textContent = ''; }, 4500);
-    } catch (e) { prompt('คัดลอกตัวอย่าง:', sampleData); }
-  });
-  document.getElementById('clearDemo').addEventListener('click', () => {
-    document.querySelectorAll('.sb-inp').forEach(i => { i.value = ''; });
-  });
-
-  // 2. Smooth animated visual demo
+  // 1. Smooth animated visual demo
   const exTbl = document.getElementById('animExcel');
   const exCells = [...exTbl.querySelectorAll('[data-ex]')];
   const sbPills = [...document.querySelectorAll('[data-sb]')];
