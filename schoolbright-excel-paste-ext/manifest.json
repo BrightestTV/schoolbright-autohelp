@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "School Bright AutoHelp — ตัวช่วยวางคะแนนอัตโนมัติจาก Excel",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "คัดลอกคะแนนจาก Excel แล้วกด Ctrl+V / Cmd+V วางลง School Bright ได้ทันที ข้ามเด็กที่ลาออกอัตโนมัติ มีปุ่มหยุด (Esc)",
   "permissions": [
     "storage",
