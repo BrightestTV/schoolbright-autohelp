@@ -32,8 +32,15 @@
   });
 
   chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
-    const url = (tabs && tabs[0] && tabs[0].url) || '';
+    const tab = tabs && tabs[0];
+    const url = (tab && tab.url) || '';
     onSchoolBright = /^https?:\/\/[^/]*schoolbright\.co(\/|$)/i.test(url);
+    if (onSchoolBright && tab && tab.id && chrome.scripting) {
+      chrome.scripting.executeScript({
+        target: { tabId: tab.id, allFrames: true },
+        files: ['content.js']
+      }).catch(() => {});
+    }
     renderStatus();
   });
 
